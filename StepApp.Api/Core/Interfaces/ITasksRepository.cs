@@ -13,6 +13,7 @@ namespace StepApp.Api.Core.Interfaces
         Task<TaskItem> CreateTaskAsync(TaskItem newTask);
         Task<int> CleanTasksAsync();
         Task<TaskItem?> UpdateTaskAsync(Guid id, TaskItem updatedTask);
+        Task<TaskItem?> MoveTaskAsync(MoveTaskDto request);
         Task<TaskItem?> ReactivateTaskAsync(Guid id);
         Task<TaskItem?> LogicalDeleteTaskAsync(Guid id);
         Task<TaskItem?> DeleteTaskAsync(Guid id);

@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using StepApp.Api.Core.Interfaces;
-using StepApp.Api.Core.Services;
-using StepApp.Api.Entities;
 using StepApp.Api.Helpers;
 using StepApp.Api.Helpers.Dtos;
 using StepApp.Api.Helpers.Dtos.TasksDtos;
@@ -50,6 +48,13 @@ namespace StepApp.Api.Controllers
         public async Task<ActionResult<ServiceResponse<GetTaskDto>>> UpdateTask(Guid id, UpdateTaskDto updatedTask)
         {
             var response = await _tasksService.UpdateTaskAsync(id, updatedTask);
+            return StatusCode(response.StatusCode, response);
+        }
+
+        [HttpPatch("move")]
+        public async Task<ActionResult<ServiceResponse<GetTaskDto>>> MoveTask([FromBody] MoveTaskDto request)
+        {
+            var response = await _tasksService.MoveTaskAsync(request);
             return StatusCode(response.StatusCode, response);
         }
 

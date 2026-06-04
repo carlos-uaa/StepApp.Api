@@ -68,6 +68,7 @@ namespace StepApp.Api.Core.Services
                 {
                     Id = t.Id,
                     Title = t.Title,
+                    Description = t.Description,
                     Status = t.Status.ToString(),
                     Severity = t.Severity.ToString(),
                     Type = t.Type.ToString(),
@@ -240,6 +241,59 @@ namespace StepApp.Api.Core.Services
                 response.Success = false;
                 response.StatusCode = 500;
                 response.Message = $"An error occurred while updating the task: {ex.Message}";
+            }
+            return response;
+        }
+
+        public async Task<ServiceResponse<GetTaskDto>> MoveTaskAsync(MoveTaskDto request)
+        {
+            var response = new ServiceResponse<GetTaskDto>();
+            try
+            {
+                if(request == null)
+                {
+                    response.Success = false;
+                    response.StatusCode = 400;
+                    response.Message = "The request can't be null";
+                    return response;
+                }
+
+                if (request.Id == Guid.Empty)
+                {
+                    response.Success = false;
+                    response.StatusCode = 400;
+                    response.Message = "You need to provide a valid ID";
+                    return response;
+                }
+
+                var moveResponse = await _tasksRepository.MoveTaskAsync(request);
+                if(moveResponse == null)
+                {
+                    response.Success = false;
+                    response.StatusCode = 500;
+                    response.Message = "The Task that you are trying to move doesn't exist";
+                    return response;
+                }
+
+                response.Data = new GetTaskDto
+                {
+                    Id = moveResponse.Id,
+                    Title = moveResponse.Title,
+                    Description = moveResponse.Description,
+                    Type = moveResponse.Type.ToString(),
+                    Status = moveResponse.Status.ToString(),
+                    Severity = moveResponse.Severity.ToString(),
+                    CreatedAt = moveResponse.CreatedAt
+                };
+                response.Success = true;
+                response.StatusCode=200;
+                response.Message = "Task Moved correctly";
+            }
+            catch (Exception ex)
+            {
+                response.Success = false;
+                response.StatusCode = 500;
+                response.Message = $"An error ocurred trying to move the task: {ex.Message}";
             }
             return response;
         }

@@ -2,9 +2,9 @@
 {
     public enum Severity
     {
-        Critical,
-        High,
+        Low,
         Medium,
-        Low
+        High,
+        Critical
     }
 }

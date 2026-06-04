@@ -2,6 +2,7 @@
 using StepApp.Api.Configuration;
 using StepApp.Api.Core.Interfaces;
 using StepApp.Api.Entities;
+using StepApp.Api.Helpers.Dtos.TasksDtos;
 using StepApp.Api.Helpers.Enums;
 
 namespace StepApp.Api.Core.Repositories
@@ -117,6 +118,25 @@ namespace StepApp.Api.Core.Repositories
                 throw new Exception($"An error occurred while updating task {id} in the repository.", ex);
             }
         }
+
+        public async Task<TaskItem?> MoveTaskAsync(MoveTaskDto request)
+        {
+            try
+            {
+                var task = await _context.TaskItems.FindAsync(request.Id);
+                if (task == null) return null;
+
+                task.Status = request.Status;
+
+                await _context.SaveChangesAsync();
+                return task;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"An error occurred while reactivating task {request.Id} in the repository.", ex);
+            }
+        }
+
         public async Task<TaskItem?> ReactivateTaskAsync(Guid id)
         {
             try

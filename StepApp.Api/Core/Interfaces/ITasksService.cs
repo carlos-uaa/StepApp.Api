@@ -11,6 +11,7 @@ namespace StepApp.Api.Core.Interfaces
         Task<ServiceResponse<GetTaskDto>> CreateTaskAsync(CreateTaskDto newTask);
         Task<ServiceResponse<int>> CleanTasksAsync();
         Task<ServiceResponse<GetTaskDto>> UpdateTaskAsync(Guid id, UpdateTaskDto updatedTask);
+        Task<ServiceResponse<GetTaskDto>> MoveTaskAsync(MoveTaskDto request);
         Task<ServiceResponse<GetTaskDto>> ReactivateTaskAsync(Guid id);
         Task<ServiceResponse<GetTaskDto>> LogicalDeleteTaskAsync(Guid id);
         Task<ServiceResponse<GetTaskDto>> DeleteTaskAsync(Guid id);
